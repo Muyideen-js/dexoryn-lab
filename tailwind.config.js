@@ -1,0 +1,66 @@
+import animate from "tailwindcss-animate";
+
+/** Dark-first UI: grey surfaces, hairline borders, one blue accent, small radii. */
+export default {
+  darkMode: ["class"],
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
+  theme: {
+    container: { center: true, padding: { DEFAULT: "1rem", sm: "1.5rem" }, screens: { "2xl": "1240px" } },
+    extend: {
+      fontFamily: {
+        sans: ['"Geist Sans"', '"Inter Variable"', "-apple-system", "BlinkMacSystemFont", '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', "sans-serif"],
+        display: ['"Unbounded Variable"', '"Geist Sans"', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', "sans-serif"],
+        serif: ['"Instrument Serif"', "Georgia", '"Songti SC"', "serif"],
+        mono: ['"Geist Mono"', "ui-monospace", "Menlo", "Consolas", '"PingFang SC"', "monospace"],
+      },
+      colors: {
+        border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
+        ring: "hsl(var(--ring))",
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        primary: { DEFAULT: "hsl(var(--primary))", foreground: "hsl(var(--primary-foreground))" },
+        secondary: { DEFAULT: "hsl(var(--secondary))", foreground: "hsl(var(--secondary-foreground))" },
+        destructive: { DEFAULT: "hsl(var(--destructive))", foreground: "hsl(var(--destructive-foreground))" },
+        muted: { DEFAULT: "hsl(var(--muted))", foreground: "hsl(var(--muted-foreground))" },
+        accent: { DEFAULT: "hsl(var(--accent))", foreground: "hsl(var(--accent-foreground))" },
+        popover: { DEFAULT: "hsl(var(--popover))", foreground: "hsl(var(--popover-foreground))" },
+        card: { DEFAULT: "hsl(var(--card))", foreground: "hsl(var(--card-foreground))" },
+        ink: { DEFAULT: "hsl(var(--ink))", foreground: "hsl(var(--ink-foreground))" },
+        panel: { DEFAULT: "hsl(var(--panel))", foreground: "hsl(var(--panel-foreground))" },
+        yes: { DEFAULT: "hsl(var(--yes))", soft: "hsl(var(--yes) / 0.12)" },
+        no: { DEFAULT: "hsl(var(--no))", soft: "hsl(var(--no) / 0.12)" },
+        warn: { DEFAULT: "hsl(var(--warn))" },
+      },
+      borderRadius: { "4xl": "1.25rem", "3xl": "1rem", "2xl": "0.75rem", xl: "0.625rem", lg: "var(--radius)", md: "calc(var(--radius) - 2px)", sm: "calc(var(--radius) - 4px)" },
+      boxShadow: {
+        soft: "0 1px 2px hsl(var(--shadow) / 0.06)",
+        lift: "0 4px 12px -2px hsl(var(--shadow) / 0.18), 0 16px 40px -12px hsl(var(--shadow) / 0.35)",
+        glow: "0 0 0 1px hsl(var(--primary) / 0.3)",
+        inset: "inset 0 1px 0 hsl(0 0% 100% / 0.06), inset 0 0 0 1px hsl(var(--border))",
+      },
+      transitionTimingFunction: { soft: "cubic-bezier(0.16, 1, 0.3, 1)" },
+      keyframes: {
+        "accordion-down": { from: { height: "0" }, to: { height: "var(--radix-accordion-content-height)" } },
+        "accordion-up": { from: { height: "var(--radix-accordion-content-height)" }, to: { height: "0" } },
+        pulsedot: { "0%,100%": { opacity: "1", transform: "scale(1)" }, "50%": { opacity: ".4", transform: "scale(.8)" } },
+        marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-100%)" } },
+        float: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-10px)" } },
+        blob: { "0%,100%": { transform: "translate(0,0) scale(1)" }, "33%": { transform: "translate(6%,-8%) scale(1.08)" }, "66%": { transform: "translate(-5%,6%) scale(.94)" } },
+        shimmer: { from: { backgroundPosition: "200% 0" }, to: { backgroundPosition: "-200% 0" } },
+        spin: { to: { transform: "rotate(360deg)" } },
+      },
+      animation: {
+        "accordion-down": "accordion-down 0.3s cubic-bezier(0.16,1,0.3,1)",
+        "accordion-up": "accordion-up 0.25s cubic-bezier(0.16,1,0.3,1)",
+        pulsedot: "pulsedot 1.8s ease-in-out infinite",
+        marquee: "marquee var(--marquee-duration, 40s) linear infinite",
+        float: "float 6s ease-in-out infinite",
+        blob: "blob 18s ease-in-out infinite",
+        shimmer: "shimmer 2.4s linear infinite",
+        "spin-slow": "spin 14s linear infinite",
+      },
+    },
+  },
+  plugins: [animate],
+};

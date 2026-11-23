@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tokens. Dark (grey, not black) is the default; light is opt-in. */
+@layer base {
+  :root {
+    --background: 0 0% 99%;
+    --foreground: 240 6% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 6% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 6% 10%;
+    --primary: 224 88% 56%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 95%;
+    --secondary-foreground: 240 6% 12%;
+    --muted: 240 5% 95.5%;
+    --muted-foreground: 240 4% 42%;
+    --accent: 240 5% 94%;
+    --accent-foreground: 240 6% 10%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 5% 90%;
+    --input: 240 5% 87%;
+    --ring: 224 88% 56%;
+    --ink: 240 6% 10%;
+    --ink-foreground: 0 0% 100%;
+    --panel: 240 8% 10%;
+    --panel-foreground: 0 0% 100%;
+    --radius: 0.5rem;
+    --yes: 152 60% 36%;
+    --no: 357 72% 52%;
+    --warn: 34 92% 44%;
+    --shadow: 240 10% 10%;
+    --glass: 0 0% 100%;
+    --grid: 240 5% 88%;
+  }
+  .dark {
+    --background: 240 4% 8.5%;
+    --foreground: 0 0% 94%;
+    --card: 240 4% 10.5%;
+    --card-foreground: 0 0% 94%;
+    --popover: 240 4% 11%;
+    --popover-foreground: 0 0% 94%;
+    --primary: 222 92% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4% 14%;
+    --secondary-foreground: 0 0% 90%;
+    --muted: 240 4% 13%;
+    --muted-foreground: 240 4% 60%;
+    --accent: 240 4% 15%;
+    --accent-foreground: 0 0% 96%;
+    --border: 240 4% 16.5%;
+    --input: 240 4% 20%;
+    --ring: 222 92% 62%;
+    --ink: 0 0% 96%;
+    --ink-foreground: 240 6% 9%;
+    --panel: 232 14% 13%;
+    --panel-foreground: 0 0% 96%;
+    --yes: 150 60% 46%;
+    --no: 357 80% 62%;
+    --warn: 38 92% 56%;
+    --shadow: 240 20% 2%;
+    --glass: 240 4% 9%;
+    --grid: 240 4% 15%;
+  }
+
+  * { @apply border-border; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: clip; color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-size: 14px;
+    font-feature-settings: "ss01";
+    text-rendering: optimizeLegibility;
+    transition: background-color .4s ease, color .4s ease;
+  }
+  h1, .font-display { font-family: theme("fontFamily.display"); font-optical-sizing: auto; letter-spacing: -0.03em; }
+  h2, h3 { letter-spacing: -0.02em; }
+  ::selection { background: hsl(var(--primary) / 0.22); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--muted-foreground) / 0.28); border-radius: 10px; border: 2px solid hsl(var(--background)); }
+  ::-webkit-scrollbar-track { background: transparent; }
+  :focus-visible { outline: 2px solid hsl(var(--ring) / 0.6); outline-offset: 2px; }
+  input[type="number"]::-webkit-inner-spin-button { opacity: .4; }
+}
+
+@layer components {
+  /* Emphasis words in headings: same face, quiet blue gradient */
+  .em {
+    font-family: theme("fontFamily.serif");
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    padding-right: .08em;
+    background: linear-gradient(100deg, hsl(var(--primary)) 0%, hsl(258 85% 70%) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  :lang(zh-CN) .em { font-family: theme("fontFamily.display"); font-style: normal; font-weight: 600; }
+
+  .glass { background: hsl(var(--glass) / 0.72); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); }
+  .surface { @apply rounded-xl border bg-card; }
+  .eyebrow { @apply inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground; }
+
+  /* Faint dotted grid that fades out at the edges */
+  .bg-grid {
+    background-image: radial-gradient(hsl(var(--grid)) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+  }
+
+  /* Cursor spotlight on cards: set --mx / --my from JS */
+  .spotlight { position: relative; isolation: isolate; }
+  .spotlight::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; opacity: 0; transition: opacity .35s ease;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), hsl(var(--primary) / 0.10), transparent 45%);
+  }
+  .spotlight:hover::before { opacity: 1; }
+
+  .skeleton {
+    background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--accent)) 37%, hsl(var(--muted)) 63%);
+    background-size: 400% 100%;
+    @apply animate-shimmer rounded-lg;
+  }
+
+  .boot { @apply grid min-h-screen place-items-center; }
+  .spinner { @apply h-6 w-6 animate-spin rounded-full border-2 border-muted border-t-primary; }
+}
+
+@layer utilities {
+  .tabular { font-variant-numeric: tabular-nums; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .text-balance { text-wrap: balance; }
+  .mask-x { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .preserve-3d { transform-style: preserve-3d; }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .animate-float, .animate-blob, .animate-spin-slow { animation: none !important; }
+}
