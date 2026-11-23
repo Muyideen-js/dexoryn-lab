@@ -371,7 +371,7 @@ export default {
   auth: {
     login: { title: "Log in", sub: "Welcome back.", submit: "Log in", switch: "No account yet?", switchLink: "Sign up free" },
     signup: { title: "Create your account", sub: "Sign up free and start with basic copy trading and every free tool.", submit: "Sign up free", switch: "Already have an account?", switchLink: "Log in", terms: "By signing up you understand prediction market trading is risky and Dexoryn Labs is not financial advice." },
-    side: { title: "Automated Polymarket trading starts here", items: ["Basic copy trading, free forever", "Both bots free for 24 hours", "No card, never auto‑charged", "Funds always stay in your own wallet"] },
+    side: { title: "Automated Polymarket trading starts here", items: ["Basic copy trading, free forever", "Both bots free for 24 hours", "No card, never auto‑charged", "Funds stay in your own Polymarket account"] },
     email: "Email", password: "Password", passwordHint: "At least 8 characters", name: "Display name (optional)",
     errors: { invalid_email: "Enter a valid email address.", weak_password: "Password needs at least 8 characters.", email_taken: "That email is already registered. Log in instead.", invalid_credentials: "Wrong email or password.", too_many_requests: "Too many attempts. Try again in a few minutes.", network: "Network error. Check your connection and try again.", generic: "Something went wrong. Try again." },
   },

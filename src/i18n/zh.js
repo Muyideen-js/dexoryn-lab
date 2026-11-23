@@ -371,7 +371,7 @@ export default {
   auth: {
     login: { title: "登录", sub: "欢迎回来。", submit: "登录", switch: "还没有账户？", switchLink: "免费注册" },
     signup: { title: "创建账户", sub: "免费注册，立即使用跟单基础版和全部免费工具。", submit: "免费注册", switch: "已经有账户？", switchLink: "登录", terms: "注册即表示你了解预测市场交易存在风险，Dexoryn Labs 不构成投资建议。" },
-    side: { title: "Polymarket 自动交易，从这里开始", items: ["跟单基础版永久免费", "两款机器人免费试用 24 小时", "无需绑卡，从不自动扣款", "资金始终在你自己的钱包"] },
+    side: { title: "Polymarket 自动交易，从这里开始", items: ["跟单基础版永久免费", "两款机器人免费试用 24 小时", "无需绑卡，从不自动扣款", "资金始终在你自己的 Polymarket 账户"] },
     email: "邮箱", password: "密码", passwordHint: "至少 8 位", name: "昵称（可选）",
     errors: { invalid_email: "请输入有效的邮箱地址。", weak_password: "密码至少需要 8 位。", email_taken: "这个邮箱已经注册，请直接登录。", invalid_credentials: "邮箱或密码不正确。", too_many_requests: "尝试次数过多，请稍后再试。", network: "网络错误，请检查连接后重试。", generic: "出错了，请重试。" },
   },
