@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion, useInView, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Check, Compass, Copy, Play, Sparkles, Zap } from "@/components/icons";
+import { ArrowRight, ArrowUpRight, Check, Compass, Copy, Play, Search, Sparkles, Zap } from "@/components/icons";
 import Tour, { startTour } from "../components/Tour";
 import { useI18n } from "../i18n";
 import Icon from "../components/Icon";
@@ -10,7 +10,7 @@ import WalletAvatar from "../components/WalletAvatar";
 import { CtaBand, Faq, Frame, Head, PlanCards } from "../components/Blocks";
 import { CountUp, EASE, Magnetic, Marquee, Reveal, ScrollWords, SplitHeading, Stagger, rise, spot } from "../lib/ui";
 import { cents, usePm, usd } from "../lib/pm";
-import { shortAddr } from "../lib/wallet";
+import { isAddress, shortAddr } from "../lib/wallet";
 import { useAuth } from "../lib/auth";
 import { PLANS } from "../../shared/plans.js";
 import { Button } from "../components/ui/button";
@@ -25,51 +25,129 @@ function useMedia(q) {
 }
 
 
-// ── Hero ────────────────────────────────────────────────────
+// ── Hero: brand, one line, wallet search ────────────────────
 function Hero() {
   const { t } = useI18n();
   const { user } = useAuth();
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const nav = useNavigate();
+  const [q, setQ] = useState("");
+  const lb = usePm("/pm/leaderboard?period=week&limit=3", { every: 300_000 });
+  const go = (w) => nav(`/tools?tab=wallet&address=${w}`);
+  const submit = (e) => { e.preventDefault(); if (isAddress(q)) go(q.trim()); };
 
   return (
-    <section ref={ref} id="overview" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pb-12 pt-24">
-      {/* Quiet backdrop: hairline grid fading out, one soft light from above */}
-      <div className="pointer-events-none absolute inset-0 -z-10 [background-image:linear-gradient(to_right,hsl(var(--grid))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--grid))_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_60%_55%_at_50%_35%,#000_30%,transparent_80%)] opacity-60" />
-      <div className="pointer-events-none absolute left-1/2 top-[-18%] -z-10 h-[520px] w-[900px] max-w-[120vw] -translate-x-1/2 rounded-[100%] bg-[radial-gradient(closest-side,hsl(var(--primary)/0.22),transparent)]" />
-
-      <motion.div style={{ y, opacity }} className="container relative text-center">
-        <div data-tour="title" className="mx-auto w-fit max-w-4xl">
-          <SplitHeading onMount as="h1" text={t.ed.hero} delay={0.2} stagger={0.05}
-            className="font-display text-[clamp(2.1rem,5.2vw,4rem)] font-semibold leading-[1.05] tracking-[-0.04em]" />
-        </div>
-
-        <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.75 }}
-          className="mx-auto mt-6 max-w-lg text-balance text-[15px] leading-relaxed text-muted-foreground">
+    <section id="overview" className="relative isolate overflow-hidden pb-14 pt-32 text-center">
+      <div className="pointer-events-none absolute left-1/2 top-[-140px] -z-10 h-[460px] w-[760px] max-w-[130vw] -translate-x-1/2 rounded-[100%] bg-[radial-gradient(closest-side,hsl(18_95%_55%/0.22),hsl(150_60%_40%/0.06)_60%,transparent)]" />
+      <div className="container">
+        <motion.h1 data-tour="title" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}
+          className="mx-auto w-fit text-[clamp(2.4rem,5vw,3.5rem)] font-bold leading-tight tracking-[-0.04em]">
+          <span className="bg-gradient-to-r from-[hsl(14_95%_62%)] to-[hsl(34_95%_72%)] bg-clip-text text-transparent">Dexoryn Labs</span>
+        </motion.h1>
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.1 }} className="mx-auto mt-3 max-w-md text-balance text-[15px] leading-relaxed text-muted-foreground">
           {t.explore.sub}
         </motion.p>
 
-        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.9 }} className="mt-8 flex flex-wrap justify-center gap-2.5">
-          <Button asChild size="lg"><Link to={user ? "/app" : "/signup"}>{t.v3.hero.cta}<ArrowRight className="group-hover/btn:translate-x-0.5" /></Link></Button>
-          <Button data-tour="demo" asChild size="lg" variant="secondary" className="hover:bg-secondary hover:brightness-125"><Link to="/demo"><Play fill="currentColor" />{t.v3.hero.demo}</Link></Button>
-        </motion.div>
-
-        <motion.ul initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 1.05 } } }} className="mx-auto mt-8 flex w-fit flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
-          {t.home.hero.facts.map((f) => (
-            <motion.li key={f} variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }} className="flex items-center gap-1.5">
-              <Check className="h-3 w-3 text-yes" />{f}
-            </motion.li>
+        <motion.form onSubmit={submit} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.15 }} className="relative mx-auto mt-8 max-w-xl">
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.explore.search} spellCheck="false"
+            className="h-12 w-full rounded-lg border bg-card pl-11 pr-28 text-sm placeholder:text-muted-foreground focus:border-primary/50 focus:outline-none focus:ring-[3px] focus:ring-primary/15" />
+          <Button type="submit" size="sm" disabled={!isAddress(q)} className="absolute right-2 top-1/2 -translate-y-1/2">{t.explore.go}</Button>
+        </motion.form>
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+          <span>{t.explore.examples}:</span>
+          {(lb.data || []).map((r) => (
+            <button key={r.wallet} onClick={() => go(r.wallet)} className="font-mono text-foreground/80 transition-colors hover:text-primary">{r.name ? r.name.slice(0, 16) : shortAddr(r.wallet)}</button>
           ))}
-        </motion.ul>
+        </div>
 
-        <motion.button initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6 }} onClick={startTour}
-          className="mx-auto mt-6 inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[11px] text-muted-foreground/70 transition-colors hover:text-foreground">
-          <Compass className="h-3 w-3" />{t.tour.replay}
-        </motion.button>
-      </motion.div>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.3 }} className="mt-8 flex flex-wrap items-center justify-center gap-2">
+          <Button asChild><Link to={user ? "/app" : "/signup"}>{t.v3.hero.cta}<ArrowRight /></Link></Button>
+          <Button data-tour="demo" asChild variant="secondary" className="hover:bg-secondary hover:brightness-125"><Link to="/demo"><Play fill="currentColor" />{t.v3.hero.demo}</Link></Button>
+          <button onClick={startTour} className="ml-1 inline-flex items-center gap-1.5 px-2 text-xs text-muted-foreground transition-colors hover:text-foreground"><Compass className="h-3.5 w-3.5" />{t.tour.replay}</button>
+        </motion.div>
+        <motion.ul initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.4 }} className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-xs text-muted-foreground">
+          {t.home.hero.facts.map((f) => <li key={f} className="flex items-center gap-1.5"><Check className="h-3 w-3 text-yes" />{f}</li>)}
+        </motion.ul>
+      </div>
       <Tour />
+    </section>
+  );
+}
+
+/** Live markets on the left, this week's top traders on the right. */
+function LiveBoard() {
+  const { t } = useI18n();
+  const { user } = useAuth();
+  const o = t.v3.opps;
+  const s = t.v3.traders;
+  const mk = usePm("/pm/markets?limit=12&minLiquidity=5000", { every: 30_000 });
+  const lb = usePm("/pm/leaderboard?period=week&limit=8", { every: 120_000 });
+  const href = (w) => (user ? `/app/copy?wallet=${w}` : `/signup?next=${encodeURIComponent(`/app/copy?wallet=${w}`)}`);
+  const Title = ({ icon, children, to, more }) => (
+    <div className="mb-3 flex items-center justify-between">
+      <h2 className="flex items-center gap-2 text-[15px] font-semibold"><Icon name={icon} size={15} className="text-primary" />{children}<span className="h-1.5 w-1.5 animate-pulsedot rounded-full bg-yes" /></h2>
+      <Link to={to} className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground">{more}<ArrowUpRight className="h-3 w-3" /></Link>
+    </div>
+  );
+  return (
+    <section className="container grid gap-8 pb-16 lg:grid-cols-[1.35fr_1fr]">
+      <div>
+        <Title icon="flame" to="/tools?tab=scanner" more={o.all}>{o.title}</Title>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {(mk.data || []).slice(0, 6).map((m) => <MarketCard key={m.id} m={m} />)}
+          {!mk.data && Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-[150px] rounded-lg" />)}
+        </div>
+      </div>
+      <div>
+        <Title icon="trophy" to="/tools?tab=leaderboard" more={o.all}>{s.title}</Title>
+        <div className="overflow-hidden rounded-lg border bg-card">
+          {(lb.data || []).map((r) => (
+            <div key={r.wallet} className="flex items-center gap-3 border-b px-4 py-2.5 last:border-0">
+              <span className={cn("w-4 font-mono text-xs", r.rank <= 3 ? "text-primary" : "text-muted-foreground")}>{r.rank}</span>
+              <WalletAvatar wallet={r.wallet} size={26} />
+              <span className="min-w-0 flex-1 truncate text-[13px] font-medium">{r.name || shortAddr(r.wallet)}</span>
+              <span className="font-mono text-xs text-yes">{usd(r.pnl)}</span>
+              <Button asChild size="xs" variant="outline"><Link to={href(r.wallet)}><Copy />{s.copy}</Link></Button>
+            </div>
+          ))}
+          {!lb.data && <div className="grid gap-2 p-3">{Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-9 rounded-md" />)}</div>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** The two bots, as two small cards with price and one button. */
+function BotCards() {
+  const { t } = useI18n();
+  const { user } = useAuth();
+  const p = t.home.products;
+  const b = t.v3.bots;
+  const bots = [["arb", "swap", p.arb, "/bots/arbitrage", "/app/arbitrage"], ["copy", "copy", p.copy, "/bots/copy-trading", "/app/copy"]];
+  return (
+    <section id="bots" className="container scroll-mt-24 pb-20">
+      <div className="mb-3 flex items-end justify-between">
+        <h2 className="text-[15px] font-semibold">{b.title}</h2>
+        <span className="text-xs text-muted-foreground">{b.sub}</span>
+      </div>
+      <div className="grid gap-3 md:grid-cols-2">
+        {bots.map(([k, icon, d, page, app]) => (
+          <div key={k} className="flex flex-col rounded-lg border bg-card p-5">
+            <div className="flex items-center gap-3">
+              <span className="grid h-9 w-9 place-items-center rounded-md bg-primary/10 text-primary"><Icon name={icon} size={17} /></span>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2 text-[15px] font-semibold">{d.name}{k === "copy" && <Badge variant="yes">{b.free}</Badge>}</div>
+                <div className="truncate text-xs text-muted-foreground">{d.tagline}</div>
+              </div>
+              <span className="text-lg font-semibold tabular">${PLANS[k].price}<span className="text-xs font-normal text-muted-foreground">{b.perMonth}</span></span>
+            </div>
+            <div className="mt-4 flex gap-2">
+              <Button asChild size="sm" className="flex-1"><Link to={user ? app : "/signup"}>{b.trial}</Link></Button>
+              <Button asChild size="sm" variant="secondary"><Link to={page}>{b.more}</Link></Button>
+            </div>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
@@ -288,7 +366,7 @@ export const MarketCard = forwardRef(function MarketCard({ m }, ref) {
   const o = t.v3.opps;
   const chance = Math.round(((m.bid + m.ask) / 2) * 100);
   return (
-    <motion.a ref={ref} layout variants={rise} initial="hidden" whileInView="show" viewport={{ once: true }} exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
+    <motion.a ref={ref} layout variants={rise} initial="hidden" animate="show" exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
       href={m.url} target="_blank" rel="noreferrer" onMouseMove={spot}
       whileHover={{ y: -6 }} transition={{ type: "spring", stiffness: 320, damping: 26 }}
       className="spotlight group flex flex-col rounded-3xl border bg-card p-4 shadow-soft transition-shadow duration-500 hover:shadow-lift">
@@ -503,25 +581,11 @@ function BigStats() {
 }
 
 export default function Home() {
-  const { t } = useI18n();
   return (
     <main>
       <Hero />
-      <Showcase />
-      <LiveStrip />
-      <Statement />
-      <Products />
-      <BigStats />
-      <Opportunities />
-      <How />
-      <Features />
-      <Traders />
-      <section id="pricing" className="container scroll-mt-28 py-20 md:py-28">
-        <Head eyebrow={t.pricing.label} title={t.ed.plans} sub={t.v3.pricing.sub} action={<Button asChild variant="outline"><Link to="/pricing">{t.explore.allPlans}<ArrowRight className="group-hover/btn:translate-x-0.5" /></Link></Button>} />
-        <PlanCards />
-      </section>
-      <Faq eyebrow={t.faq.label} title={t.faq.title} items={t.faq.items.slice(0, 6)} />
-      <CtaBand />
+      <LiveBoard />
+      <BotCards />
     </main>
   );
 }

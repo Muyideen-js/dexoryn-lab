@@ -24,7 +24,8 @@ if (config.prod) {
 } else {
   // Development: Vite runs inside this server, so the site and the API share one port.
   const { createServer } = await import("vite");
-  const vite = await createServer({ root, server: { middlewareMode: true }, appType: "spa" });
+  // Own HMR port so another Vite project running on this machine (default 24678) can't hijack live reload.
+  const vite = await createServer({ root, server: { middlewareMode: true, hmr: { port: Number(process.env.HMR_PORT) || 24690 } }, appType: "spa" });
   app.use(vite.middlewares);
 }
 

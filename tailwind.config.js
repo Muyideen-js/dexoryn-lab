@@ -8,8 +8,8 @@ export default {
     container: { center: true, padding: { DEFAULT: "1rem", sm: "1.5rem" }, screens: { "2xl": "1240px" } },
     extend: {
       fontFamily: {
-        sans: ['"Geist Sans"', '"Inter Variable"', "-apple-system", "BlinkMacSystemFont", '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', "sans-serif"],
-        display: ['"Unbounded Variable"', '"Geist Sans"', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', "sans-serif"],
+        sans: ['"DM Sans Variable"', '"Geist Sans"', "-apple-system", "BlinkMacSystemFont", '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', "sans-serif"],
+        display: ['"DM Sans Variable"', '"Geist Sans"', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', "sans-serif"],
         serif: ['"Instrument Serif"', "Georgia", '"Songti SC"', "serif"],
         mono: ['"Geist Mono"', "ui-monospace", "Menlo", "Consolas", '"PingFang SC"', "monospace"],
       },

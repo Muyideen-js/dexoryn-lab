@@ -11,7 +11,7 @@
     --card-foreground: 240 6% 10%;
     --popover: 0 0% 100%;
     --popover-foreground: 240 6% 10%;
-    --primary: 224 88% 56%;
+    --primary: 20 92% 52%;
     --primary-foreground: 0 0% 100%;
     --secondary: 240 5% 95%;
     --secondary-foreground: 240 6% 12%;
@@ -23,7 +23,7 @@
     --destructive-foreground: 0 0% 100%;
     --border: 240 5% 90%;
     --input: 240 5% 87%;
-    --ring: 224 88% 56%;
+    --ring: 20 92% 52%;
     --ink: 240 6% 10%;
     --ink-foreground: 0 0% 100%;
     --panel: 240 8% 10%;
@@ -37,33 +37,33 @@
     --grid: 240 5% 88%;
   }
   .dark {
-    --background: 240 4% 8.5%;
-    --foreground: 0 0% 94%;
-    --card: 240 4% 10.5%;
-    --card-foreground: 0 0% 94%;
-    --popover: 240 4% 11%;
-    --popover-foreground: 0 0% 94%;
-    --primary: 222 92% 62%;
+    --background: 222 33% 4%;
+    --foreground: 210 40% 96%;
+    --card: 222 30% 7%;
+    --card-foreground: 210 40% 96%;
+    --popover: 222 30% 8%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 22 95% 57%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 240 4% 14%;
-    --secondary-foreground: 0 0% 90%;
-    --muted: 240 4% 13%;
-    --muted-foreground: 240 4% 60%;
-    --accent: 240 4% 15%;
-    --accent-foreground: 0 0% 96%;
-    --border: 240 4% 16.5%;
-    --input: 240 4% 20%;
-    --ring: 222 92% 62%;
-    --ink: 0 0% 96%;
-    --ink-foreground: 240 6% 9%;
-    --panel: 232 14% 13%;
-    --panel-foreground: 0 0% 96%;
-    --yes: 150 60% 46%;
+    --secondary: 220 24% 12%;
+    --secondary-foreground: 210 40% 92%;
+    --muted: 220 24% 10%;
+    --muted-foreground: 215 16% 58%;
+    --accent: 220 24% 12%;
+    --accent-foreground: 210 40% 96%;
+    --border: 220 22% 14%;
+    --input: 220 22% 17%;
+    --ring: 22 95% 57%;
+    --ink: 210 40% 96%;
+    --ink-foreground: 222 33% 5%;
+    --panel: 222 30% 7%;
+    --panel-foreground: 210 40% 96%;
+    --yes: 152 60% 45%;
     --no: 357 80% 62%;
     --warn: 38 92% 56%;
-    --shadow: 240 20% 2%;
-    --glass: 240 4% 9%;
-    --grid: 240 4% 15%;
+    --shadow: 222 50% 2%;
+    --glass: 222 33% 5%;
+    --grid: 220 22% 12%;
   }
 
   * { @apply border-border; }
@@ -94,7 +94,7 @@
     font-weight: 400;
     letter-spacing: -0.01em;
     padding-right: .08em;
-    background: linear-gradient(100deg, hsl(var(--primary)) 0%, hsl(258 85% 70%) 100%);
+    background: linear-gradient(100deg, hsl(14 95% 62%) 0%, hsl(32 95% 70%) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

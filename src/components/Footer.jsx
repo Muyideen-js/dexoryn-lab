@@ -22,7 +22,7 @@ export default function Footer() {
   const opacity = useTransform(scrollYProgress, [0.2, 1], [0, 1]);
 
   return (
-    <footer ref={ref} className="relative mt-24 overflow-hidden">
+    <footer ref={ref} className="relative mt-4 overflow-hidden">
       <div className="container">
         <div className="surface grid gap-12 p-8 md:grid-cols-[1.4fr_repeat(3,1fr)] md:p-12">
           <div className="space-y-4">

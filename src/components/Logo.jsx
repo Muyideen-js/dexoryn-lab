@@ -11,7 +11,7 @@ export const LogoMark = ({ size = 26, className = "" }) => {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className={cn("shrink-0", className)}>
       <defs>
-        <linearGradient id={`t${id}`} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stopColor="#5b8cff" /><stop offset="1" stopColor="#3546d6" /></linearGradient>
+        <linearGradient id={`t${id}`} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stopColor="#ff8a3d" /><stop offset="1" stopColor="#e5481c" /></linearGradient>
         <linearGradient id={`s${id}`} x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse"><stop stopColor="#fff" stopOpacity=".22" /><stop offset=".5" stopColor="#fff" stopOpacity="0" /></linearGradient>
       </defs>
       <rect width="64" height="64" rx="15" fill={`url(#t${id})`} />
